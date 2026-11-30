@@ -76,7 +76,7 @@ list_files() {
     echo ""
     
     local count=0
-    ls -1 "$dir"/*.md 2>/dev/null | while read f; do
+    while read f; do
         ((count++))
         fname=$(basename "$f" .md)
         
@@ -89,7 +89,8 @@ list_files() {
         printf "%3d. ${BOLD}%s${NC}\n" $count "$fname"
         printf "    %s\n" "$desc"
         echo ""
-    done
+    done < <(ls -1 "$dir"/*.md 2>/dev/null)
+    
     
     echo -e "${BOLD}Total: $count files${NC}"
 }
