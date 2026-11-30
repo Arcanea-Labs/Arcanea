@@ -239,7 +239,7 @@ export default async function TextPage({ params }: Props) {
             <nav className="mt-16 flex items-stretch gap-4 border-t border-cosmic-border pt-8">
               {prevText ? (
                 <Link
-                  href={`/library/${prevText.slug}`}
+                  href={`/library/${collection}/${prevText.slug}`}
                   className="group flex-1 rounded-xl border border-cosmic-border bg-cosmic-surface p-6 transition-all hover:border-atlantean-teal/50 hover:shadow-[0_0_30px_rgba(127,255,212,0.1)]"
                 >
                   <p className="text-xs uppercase tracking-[0.2em] text-text-muted mb-2">Previous</p>
@@ -253,7 +253,7 @@ export default async function TextPage({ params }: Props) {
 
               {nextText ? (
                 <Link
-                  href={`/library/${nextText.slug}`}
+                  href={`/library/${collection}/${nextText.slug}`}
                   className="group flex-1 rounded-xl border border-cosmic-border bg-cosmic-surface p-6 text-right transition-all hover:border-atlantean-teal/50 hover:shadow-[0_0_30px_rgba(127,255,212,0.1)]"
                 >
                   <p className="text-xs uppercase tracking-[0.2em] text-text-muted mb-2">Next</p>
