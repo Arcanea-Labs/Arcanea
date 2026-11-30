@@ -14,6 +14,25 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Image URL is required' }, { status: 400 });
     }
 
+    const allowedHosts = (process.env.ANIMATE_IMAGE_HOSTS || 'fal.media')
+      .split(',')
+      .map((h) => h.trim().toLowerCase())
+      .filter(Boolean);
+
+    let parsed: URL;
+    try {
+      parsed = new URL(imageUrl);
+    } catch {
+      return NextResponse.json({ error: 'Invalid image URL' }, { status: 400 });
+    }
+
+    if (parsed.protocol !== 'https:' || !allowedHosts.includes(parsed.hostname.toLowerCase())) {
+      return NextResponse.json(
+        { error: 'Image URL host is not allowed' },
+        { status: 400 }
+      );
+    }
+
     if (!process.env.FAL_KEY) {
       return NextResponse.json(
         { error: 'Animation service not configured. Set FAL_KEY.' },
