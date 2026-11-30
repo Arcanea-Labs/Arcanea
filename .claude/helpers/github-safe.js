@@ -77,10 +77,9 @@ if ((command === 'issue' || command === 'pr') &&
       }
       
       // Execute safely
-      const ghCommand = `gh ${command} ${subcommand} ${newArgs.join(' ')}`;
-      console.log(`Executing: ${ghCommand}`);
-      
-      const result = execSync(ghCommand, { 
+      console.log(`Executing: gh ${command} ${subcommand} ${newArgs.join(' ')}`);
+
+      const result = execFileSync('gh', [command, subcommand, ...newArgs], {
         stdio: 'inherit',
         timeout: 30000 // 30 second timeout
       });
