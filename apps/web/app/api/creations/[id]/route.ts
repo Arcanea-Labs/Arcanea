@@ -144,10 +144,19 @@ export async function PATCH(
       );
     }
 
-    const { userId, ...updates } = validation.data;
+    const { userId: _clientUserId, ...updates } = validation.data;
+
+    // Resolve acting user from the authenticated session (never trust client-supplied userId)
+    const {
+      data: { user },
+      error: authError,
+    } = await supabaseServer.auth.getUser();
+    if (authError || !user) {
+      return errorResponse('UNAUTHORIZED', 'Authentication required', 401);
+    }
 
     // Update creation
-    const updatedCreation = await updateCreation(supabaseServer, id, userId, updates);
+    const updatedCreation = await updateCreation(supabaseServer, id, user.id, updates);
 
     return successResponse({ creation: updatedCreation });
   } catch (error) {
@@ -174,13 +183,13 @@ export async function DELETE(
       return errorResponse('INVALID_INPUT', 'Creation ID is required', 400);
     }
 
-    // Parse request body to get user ID for authorization
-    const body = await parseRequestBody(request);
-    if (!body || !body.userId) {
-      return errorResponse('INVALID_INPUT', 'User ID is required for authorization', 400);
+    // Require authentication and derive user ID for authorization from the session
+    const { data: { user } } = await supabaseServer.auth.getUser();
+    if (!user) {
+      return errorResponse('UNAUTHORIZED', 'Authentication required', 401);
     }
 
-    const userId = body.userId as string;
+    const userId = user.id;
 
     // Delete (archive) creation
     await deleteCreation(supabaseServer, id, userId);
