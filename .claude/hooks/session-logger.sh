@@ -3,7 +3,8 @@
 # Auto-captures session context to global AI sessions log
 # Works for Claude Code - can be adapted for other agents
 
-GLOBAL_LOG="/mnt/c/Users/Frank/docs/AI_GLOBAL_SESSIONS.md"
+GLOBAL_LOG="${CLAUDE_SESSION_LOG:-$HOME/docs/AI_GLOBAL_SESSIONS.md}"
+mkdir -p "$(dirname "$GLOBAL_LOG")"
 TIMESTAMP=$(date '+%Y-%m-%d %H:%M')
 
 # Detect which project based on current directory
