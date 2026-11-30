@@ -138,6 +138,7 @@ function getRank(gatesOpened: number): { rank: string; color: string } {
 export default function AssessmentPage() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
+  const [answerElements, setAnswerElements] = useState<string[]>([]);
   const [elementScores, setElementScores] = useState<Record<string, number>>({
     fire: 0,
     water: 0,
@@ -163,6 +164,7 @@ export default function AssessmentPage() {
     // Update answers
     const newAnswers = [...answers, option.score];
     setAnswers(newAnswers);
+    setAnswerElements(prev => [...prev, option.element]);
 
     // Update element scores
     setElementScores(prev => ({
@@ -181,6 +183,14 @@ export default function AssessmentPage() {
 
   const handleBack = () => {
     if (currentQuestion > 0) {
+      const lastElement = answerElements[answerElements.length - 1];
+      const lastScore = answers[answers.length - 1];
+      setAnswers(prev => prev.slice(0, -1));
+      setAnswerElements(prev => prev.slice(0, -1));
+      setElementScores(prev => ({
+        ...prev,
+        [lastElement]: prev[lastElement] - lastScore,
+      }));
       setCurrentQuestion(currentQuestion - 1);
       setSelectedOption(null);
     }
