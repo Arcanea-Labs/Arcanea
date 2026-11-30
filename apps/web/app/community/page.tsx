@@ -81,7 +81,7 @@ const COMMUNITY_SPACES = [
       "Star the repository",
       "Fork and experiment freely",
     ],
-    href: "https://github.com/frankxai/arcanea",
+    href: "https://github.com/Arcanea-Labs/Arcanea",
     cta: "View on GitHub",
     badge: "Open Source",
     icon: Github,
