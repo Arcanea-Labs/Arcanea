@@ -121,12 +121,6 @@ export async function GET(request: NextRequest) {
  */
 export async function POST(request: NextRequest) {
   try {
-    // Authenticate request
-    const auth = await requireAuth(request);
-    if (!auth.ok) {
-      return errorResponse('UNAUTHORIZED', 'Authentication required', 401);
-    }
-
     // Parse request body
     const body = await parseRequestBody(request);
     if (!body) {
@@ -135,6 +129,7 @@ export async function POST(request: NextRequest) {
 
     // Validate input using Zod
     const createSchema = z.object({
+      userId: z.string().uuid(),
       title: z
         .string()
         .min(VALIDATION_RULES.title.minLength)
@@ -184,13 +179,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { isPublic, ...restData } = validation.data;
+    const { userId, isPublic, ...restData } = validation.data;
 
     // Convert isPublic to visibility and ensure required fields
     const creationData = {
       ...restData,
       visibility: (isPublic !== false ? 'public' : 'private') as 'public' | 'private' | 'unlisted',
-      userId: auth.userId,
+      userId,
     };
 
     // Create creation - use type assertion for flexibility
