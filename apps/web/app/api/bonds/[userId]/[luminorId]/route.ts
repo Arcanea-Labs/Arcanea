@@ -22,12 +22,6 @@ export async function GET(
   try {
     const { userId, luminorId } = await params;
 
-    // Verify the logged-in user matches the userId in the URL
-    const { data: { user }, error: authError } = await supabaseServer.auth.getUser();
-    if (authError || !user || user.id !== userId) {
-      return errorResponse('UNAUTHORIZED', 'You are not authorized to access this bond', 401);
-    }
-
     if (!userId || !luminorId) {
       return errorResponse('INVALID_INPUT', 'User ID and Luminor ID are required', 400);
     }
