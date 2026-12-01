@@ -60,14 +60,12 @@ process_queue() {
       local to=$(echo "$msg" | jq -r '.to' 2>/dev/null)
 
       # Route to agent mailbox
-      # Route to agent mailbox
       if [ "$to" != "*" ]; then
         case "$to" in
           */*|*..*) rm -f "$msg_file" ;;
           *) mkdir -p "$SWARM_DIR/mailbox/$to"
              mv "$msg_file" "$SWARM_DIR/mailbox/$to/" ;;
         esac
-      else
       else
         # Broadcast - copy to all agent mailboxes
         for agent_dir in "$SWARM_DIR/mailbox"/*; do
