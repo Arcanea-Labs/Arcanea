@@ -1,31 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createServerClient } from '@supabase/ssr';
 
 export async function POST(req: NextRequest) {
   try {
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      {
-        cookies: {
-          getAll() {
-            return req.cookies.getAll();
-          },
-          setAll() {
-            // No-op: this route does not mutate cookies.
-          },
-        },
-      }
-    );
-
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
     const { prompt } = await req.json();
 
     if (!prompt || typeof prompt !== 'string') {
@@ -39,6 +15,7 @@ export async function POST(req: NextRequest) {
         { status: 503 }
       );
     }
+
     // Use Grok via OpenRouter for fast prompt enhancement
     const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
