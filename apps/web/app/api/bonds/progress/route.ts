@@ -29,6 +29,13 @@ import {
  */
 export async function POST(request: NextRequest) {
   try {
+    // Require authentication and derive userId from the session
+    const { data: { session } } = await supabaseServer.auth.getSession();
+    const userId = session?.user?.id;
+    if (!userId) {
+      return errorResponse('UNAUTHORIZED', 'Authentication required', 401);
+    }
+
     // Parse request body
     const body = await parseRequestBody(request);
     if (!body) {
@@ -37,9 +44,9 @@ export async function POST(request: NextRequest) {
 
     // Validate input using Zod
     const progressSchema = z.object({
-      userId: z.string().uuid(),
+      userId: z.string().uuid().optional(),
       luminorId: z.string().uuid(),
-      xpGained: z.number().positive().optional(),
+      xpGained: z.never().optional(),
       interactionType: z.enum(['message', 'creation', 'achievement', 'daily_streak']).optional(),
       metadata: z.record(z.any()).optional(),
     });
@@ -55,18 +62,16 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { userId, luminorId, xpGained, interactionType, metadata } = validation.data;
+    const { luminorId, interactionType, metadata } = validation.data;
 
-    // Determine XP amount
+    // Determine XP amount from server-side reward table only
     let xp: number;
-    if (xpGained !== undefined) {
-      xp = xpGained;
-    } else if (interactionType) {
+    if (interactionType) {
       xp = getXpReward(interactionType);
     } else {
       return errorResponse(
         'INVALID_INPUT',
-        'Either xpGained or interactionType must be provided',
+        'interactionType must be provided',
         400
       );
     }
@@ -76,6 +81,9 @@ export async function POST(request: NextRequest) {
       userId,
       luminorId,
       xpGained: xp,
+      interactionType,
+      metadata,
+    });
       interactionType,
       metadata,
     });

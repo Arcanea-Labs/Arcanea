@@ -281,13 +281,19 @@ export async function applyRateLimit(
   } catch (error) {
     console.error('Rate limit error:', error);
 
-    // If rate limiting fails, allow the request but log the error
-    // In production, you might want to fail closed instead
+    // If rate limiting fails, fail closed to prevent abuse
     if (process.env.NODE_ENV === 'production') {
       console.error('CRITICAL: Rate limiting service failed');
     }
 
-    return null;
+    return NextResponse.json(
+      {
+        success: false,
+        error: 'Rate limit service unavailable',
+        message: 'Unable to verify rate limit. Please try again later.',
+      },
+      { status: 503 }
+    );
   }
 }
 

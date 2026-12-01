@@ -38,9 +38,9 @@ enqueue() {
   local timestamp=$(date +%s)
 
   # Write to priority queue (non-blocking)
-  cat > "$QUEUE_DIR/${priority}_${msg_id}.json" << EOF
-{"id":"$msg_id","to":"$to","content":"$content","type":"$msg_type","priority":$priority,"timestamp":$timestamp}
-EOF
+  jq -n --arg id "$msg_id" --arg to "$to" --arg content "$content" --arg type "$msg_type" --argjson priority "$priority" --argjson timestamp "$timestamp" \
+    '{id: $id, to: $to, content: $content, type: $type, priority: $priority, timestamp: $timestamp}' \
+    > "$QUEUE_DIR/${priority}_${msg_id}.json"
 
   echo "$msg_id"
 }
@@ -61,8 +61,11 @@ process_queue() {
 
       # Route to agent mailbox
       if [ "$to" != "*" ]; then
-        mkdir -p "$SWARM_DIR/mailbox/$to"
-        mv "$msg_file" "$SWARM_DIR/mailbox/$to/"
+        case "$to" in
+          */*|*..*) rm -f "$msg_file" ;;
+          *) mkdir -p "$SWARM_DIR/mailbox/$to"
+             mv "$msg_file" "$SWARM_DIR/mailbox/$to/" ;;
+        esac
       else
         # Broadcast - copy to all agent mailboxes
         for agent_dir in "$SWARM_DIR/mailbox"/*; do
