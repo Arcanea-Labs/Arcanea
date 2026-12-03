@@ -1,0 +1,63 @@
+# Visual lock — derived layer. Canon wins. Source: .arcanea/lore/FLAGSHIP_TEAM.md @ 57f2ec88
+id: taura-skein
+name: Taura Skein
+origin_class: Bonded
+canon_status: derived
+approval: pending-canon-owner
+
+fixed:
+  silhouette: >-
+    Always two figures. Taura crouched low on Vaerith's back, twin blades drawn, bond-scale
+    catching light, while Vaerith banks into a dive with wings half-furled. A solo silhouette
+    of Taura alone is an incomplete character.
+
+  palette:
+    - hex: "#5a3d2b"
+      canon_phrase: "deep warm brown, sun-weathered"
+      used_for: skin
+    - hex: "#8c9aa3"
+      canon_phrase: "storm-grey and silver"
+      used_for: bond-scale patches
+    - hex: "#3b2a20"
+      canon_phrase: "dark brown"
+      used_for: hair
+    - hex: "#6b757d"
+      canon_phrase: "deepening toward storm-grey"
+      used_for: eyes
+    - hex: "#3f3a2a"
+      canon_phrase: "layered cloth and light leather in deep earth colors"
+      used_for: field wardrobe
+    derived: true
+
+  face:
+    eyes: "Grey-brown, deepening toward storm-grey as the bond progresses."
+    hair: "Dark brown, long, in a wrapped-and-braided field style learned from her grandmother."
+    skin: "Deep warm brown, sun-weathered, with iridescent storm-grey scale patches at both temples and the left shoulder."
+
+  wardrobe: >-
+    Field-practical layered cloth and light leather in deep earth colours, built for airborne
+    movement. Woven thread-work at collar and cuffs carrying her village's protection prayers.
+
+  mark: >-
+    The bond-scale patches: scaled, slightly iridescent, storm-grey and silver, migrating from
+    the left shoulder to the temples. Plus the twin short curved Veloryn-alloy blades.
+
+variable:
+  - pose
+  - whether mounted or on foot
+  - Vaerith's wing position
+  - lighting
+
+forbidden:
+  - Taura rendered without Vaerith
+  - scale patches as flat tattoo or paint
+  - clean or unweathered skin
+  - a braid that looks new
+  - armour plate
+  - bright or synthetic colour in the garments
+  - the village thread-work omitted from collar and cuffs
+
+reference_images: []
+notes: >-
+  The bond is visible, not implied: scales that read as skin, not decoration. If a generation
+  shows her alone, it is not this character - the pair is the design.

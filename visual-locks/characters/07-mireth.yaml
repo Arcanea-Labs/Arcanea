@@ -1,0 +1,63 @@
+# Visual lock — derived layer. Canon wins. Source: .arcanea/lore/FLAGSHIP_TEAM.md @ 57f2ec88
+id: mireth
+name: Mireth
+origin_class: Architect
+canon_status: derived
+approval: pending-canon-owner
+
+fixed:
+  silhouette: >-
+    The absence that organises the frame. Not the centre - at the edge, facing into the team,
+    with the group arranged around her like a magnetic field. Not armoured, not armed, not in
+    an action posture.
+
+  palette:
+    - hex: "#3d2a22"
+      canon_phrase: "deep brown with fine lines that catch the light"
+      used_for: skin
+    - hex: "#ddd8d2"
+      canon_phrase: "silver-white, long, worn simply"
+      used_for: hair
+    - hex: "#7a5218"
+      canon_phrase: "a deep, still amber that contains something very old"
+      used_for: eyes
+    - hex: "#cfc6b8"
+      canon_phrase: "undyed linen, well-made"
+      used_for: wardrobe
+    - hex: "#2a2622"
+      canon_phrase: "the space around her is subtly, persistently wrong"
+      used_for: environmental distortion only
+    derived: true
+
+  face:
+    eyes: "Deep still amber containing something very old. Recognition, not data."
+    hair: "Silver-white, long, loose or in a single unadorned braid. It does not drift or glow."
+    skin: "Deep brown with fine lines that catch the light. Age reads as accumulation, not diminishment."
+
+  wardrobe: "Undyed linen, well-made, built for presence rather than protection. No armour. No weapons."
+
+  mark: >-
+    The Architect distortion: the space around her is subtly wrong. A door behind her opens
+    onto a room that does not exist; a window shows a sky that is not quite this sky. It never
+    triggers threat response. It is only noticed afterwards.
+
+variable:
+  - pose
+  - setting
+  - how far the environmental distortion has spread
+  - lighting
+
+forbidden:
+  - glowing, drifting or floating hair
+  - armour, weapons, or any combat posture
+  - jewellery
+  - being the visual centre of the composition
+  - the distortion rendered as obvious magic, portals or sparks
+  - youthful appearance
+  - dyed or patterned fabric
+
+reference_images: []
+notes: >-
+  The distortion is the hardest element to get right and the easiest to ruin. Rendered as
+  obvious magic it becomes a different character. It must be quiet, wrong, and only noticed on
+  the second look - which is also how canon describes meeting her.

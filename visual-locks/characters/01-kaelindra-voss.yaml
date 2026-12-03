@@ -1,0 +1,64 @@
+# Visual lock — derived layer. Canon wins. Source: .arcanea/lore/FLAGSHIP_TEAM.md @ 57f2ec88
+id: kaelindra-voss
+name: Kaelindra Voss
+origin_class: Arcan
+canon_status: derived
+approval: pending-canon-owner
+
+fixed:
+  silhouette: >-
+    Tall coat, collar up, both hands clasped behind the back or one extended and pointing -
+    never gesturing. No weapon drawn. The posture of someone who already owns the room.
+
+  palette:
+    - hex: "#14161a"
+      canon_phrase: "obsidian coat"
+      used_for: wardrobe
+    - hex: "#c9a227"
+      canon_phrase: "thin gold lattice-lines"
+      used_for: eyes when Tactical Sight is active
+    - hex: "#8a4b12"
+      canon_phrase: "dark amber, nearly gold"
+      used_for: iris at rest
+    - hex: "#4a3227"
+      canon_phrase: "deep brown with a subtle warm undertone"
+      used_for: skin
+    - hex: "#0b0b0d"
+      canon_phrase: "black, pulled severely back"
+      used_for: hair
+    - hex: "#9aa3ad"
+      canon_phrase: "Shael-alloy clasps"
+      used_for: hardware only, never as a garment colour
+    derived: true
+
+  face:
+    eyes: "Dark amber, nearly gold. Iris-edge gold lattice appears only when Tactical Sight activates."
+    hair: "Black, in a severe structured knot during operations. Never loose in frame."
+    skin: "Deep brown, warm undertone."
+
+  wardrobe: "High-collar dark coat, minimal ornamentation, Shael-alloy clasps. Precise fit, nothing announced."
+
+  mark: >-
+    Gold-thread scar from the left jaw to the collarbone, plus a sigil ring on the right
+    index finger whose House Lumina symbol has been deliberately scratched out. The ring is
+    the tie-breaker: she still wears it, she does not wear what it means.
+
+variable:
+  - pose
+  - setting
+  - whether Tactical Sight is active
+  - lighting
+
+forbidden:
+  - hair worn loose
+  - smiling, or any warm open expression
+  - visible weapon in hand
+  - bright or saturated garment colour
+  - an un-scratched House Lumina sigil on the ring
+  - gold lattice when Tactical Sight is not active
+  - ornate jewellery beyond the one ring
+
+reference_images: []
+notes: >-
+  Three substitutions that break identity instantly: loose hair, a clean ring, and lattice
+  light on an inactive character. Check all three before accepting any generation.

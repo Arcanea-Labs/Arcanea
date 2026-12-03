@@ -1,0 +1,62 @@
+# Visual lock — derived layer. Canon wins. Source: .arcanea/lore/FLAGSHIP_TEAM.md @ 57f2ec88
+id: ryn
+name: Ryn
+origin_class: Gate-Touched
+canon_status: derived
+approval: pending-canon-owner
+
+fixed:
+  silhouette: >-
+    Small against a large world. Reads as wrong at first - too young, too underprepared, gear
+    that does not match - until the frequency scars glow and the size stops mattering.
+
+  palette:
+    - hex: "#f0a02a"
+      canon_phrase: "scars glow faint amber"
+      used_for: frequency scarring when Gates are active
+    - hex: "#1a1a1c"
+      canon_phrase: "deep black"
+      used_for: hair
+    - hex: "#8a5a2b"
+      canon_phrase: "medium brown with a warm undertone"
+      used_for: skin
+    - hex: "#3b2a1e"
+      canon_phrase: "dark brown, almost black at rest"
+      used_for: iris at rest
+    - hex: "#4a4038"
+      canon_phrase: "repurposed Gate-Touched Underground gear - practical, patched"
+      used_for: wardrobe base
+    derived: true
+
+  face:
+    eyes: "Dark brown, almost black at rest. Cycles amber, gold and white while Gates are active."
+    hair: "Short and uneven, self-cut. Deep black with one natural amber streak from the right temple."
+    skin: "Medium brown, warm undertone, branching frequency scars across the left arm and collarbone."
+
+  wardrobe: >-
+    Repurposed Underground gear: patched, practical, one pocket that holds everything
+    important. Boots one size too large.
+
+  mark: >-
+    The frequency scarring - branching, lightning-shaped, running from the left arm across the
+    collarbone. Plus an unsigned Aspirant token on a cord at the wrist, never on the chest.
+
+variable:
+  - pose
+  - setting
+  - Gate activation state (rest / active)
+  - which colour the eyes are cycling
+
+forbidden:
+  - tidy or professionally cut hair
+  - a uniform that fits properly
+  - the Aspirant token worn on the chest
+  - symmetric or decorative scarring
+  - calm, steady eye colour while Gates are active
+  - adult proportions
+  - armour
+
+reference_images: []
+notes: >-
+  Ryn's identity is asymmetry and misfit. Anything symmetrical, tailored or composed reads as
+  a different character. The amber streak is on the right temple only.

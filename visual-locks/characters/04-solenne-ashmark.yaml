@@ -1,0 +1,62 @@
+# Visual lock — derived layer. Canon wins. Source: .arcanea/lore/FLAGSHIP_TEAM.md @ 57f2ec88
+id: solenne-ashmark
+name: Solenne Ashmark
+origin_class: Synth
+canon_status: derived
+approval: pending-canon-owner
+
+fixed:
+  silhouette: >-
+    The unmovable shape at the centre of a storm. Tall, broad-shouldered, feet planted wide,
+    weight dropped. She fills doorways without meaning to and nothing in the outline is fragile.
+
+  palette:
+    - hex: "#8a5a2e"
+      canon_phrase: "warm ochre and polished bronze"
+      used_for: skin material
+    - hex: "#5c7a3f"
+      canon_phrase: "Laeylinn Jade bio-interfaces blazing green-gold"
+      used_for: wrist and neck interfaces
+    - hex: "#7d3520"
+      canon_phrase: "deep auburn"
+      used_for: hair
+    - hex: "#d99a3c"
+      canon_phrase: "warm amber with a constant, slow Core-glow"
+      used_for: eyes
+    - hex: "#2f3a2c"
+      canon_phrase: "dark green and warm brown"
+      used_for: wardrobe
+    derived: true
+
+  face:
+    eyes: "Warm amber with a constant slow Core-glow. Colour does not change with emotion."
+    hair: "Deep auburn in a structured braid she braided herself. Competent, not immaculate."
+    skin: "Warm ochre and polished bronze, visibly constructed: seam-lines at the joints."
+
+  wardrobe: "Simple, well-made, chosen for beauty rather than function. Dark green and warm brown."
+
+  mark: >-
+    Circuit-sigils at the shoulders and sternum, visible at the collar. Plus a smooth lighter
+    patch at the base of the neck where the builder's designation was etched and then removed
+    by her own hand. The absence is the mark.
+
+variable:
+  - pose
+  - setting
+  - Ironhold Stance or at rest
+  - lighting
+
+forbidden:
+  - any visible builder designation at the neck
+  - emotion shown through eye colour
+  - a perfect or salon-finished braid
+  - fragile or slender proportions
+  - concealed seam-lines on the joints
+  - glowing interfaces when she is at rest
+  - armour
+
+reference_images: []
+notes: >-
+  She is constructed and the construction is meant to be visible - seam-lines, interfaces,
+  material skin. Retouching her into a smooth human destroys the character. The removed
+  designation is the single most important detail: an absence, not a mark.
