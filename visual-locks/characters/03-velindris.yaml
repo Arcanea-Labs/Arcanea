@@ -1,0 +1,64 @@
+# Visual lock — derived layer. Canon wins. Source: .arcanea/lore/FLAGSHIP_TEAM.md @ 57f2ec88
+id: velindris
+name: Velindris
+origin_class: Awakened
+canon_status: derived
+approval: pending-canon-owner
+
+fixed:
+  silhouette: >-
+    Still in motion. The calmest shape in a chaotic composition: hands at her sides, face
+    slightly raised, temple geometry faintly luminous. Structured light in the air around her
+    only while she is reading the Archive.
+
+  palette:
+    - hex: "#111a2e"
+      canon_phrase: "deep blue-black that shifts toward midnight indigo"
+      used_for: robes
+    - hex: "#1b2b52"
+      canon_phrase: "midnight indigo"
+      used_for: robe shift in different light
+    - hex: "#dfe7ee"
+      canon_phrase: "silver-white"
+      used_for: hair
+    - hex: "#3a2721"
+      canon_phrase: "dark, deep brown - she chose warmth"
+      used_for: skin
+    - hex: "#c8b98f"
+      canon_phrase: "sacred geometry patterns at the temples and collarbones"
+      used_for: geometry marks, low intensity unless reading
+    derived: true
+
+  face:
+    eyes: "Deep black irises with a slow internal movement. Pupils fill the iris completely while she reads the full Archive."
+    hair: "Close-cropped, precise, silver-white, with faint geometric patterning under direct light."
+    skin: "Dark deep brown. Sacred geometry visible at the temples and along the collarbones."
+
+  wardrobe: >-
+    Single-layer robes, deep blue-black shifting to midnight indigo. No ornamentation - she
+    finds it distracts from the conversation.
+
+  mark: >-
+    The temple geometry: not applied markings but the structural pattern of her form, visible
+    at both temples and the collarbones. It is the thing that separates her from a human in
+    identical robes.
+
+variable:
+  - pose
+  - setting
+  - Archive-access state
+  - lighting
+
+forbidden:
+  - jewellery or ornament of any kind
+  - glowing or drifting hair
+  - structured-light patterns in the air when she is not reading the Archive
+  - human eye colour
+  - layered or textured garments
+  - an expression of surprise or loss of composure
+
+reference_images: []
+notes: >-
+  The strongest failure mode is making her look magical. Canon is explicit that she is
+  restrained: plain robes, no ornamentation, geometry that reads as structure rather than
+  spellcraft. Restraint is the identity.

@@ -1,0 +1,63 @@
+# Visual lock — derived layer. Canon wins. Source: .arcanea/lore/FLAGSHIP_TEAM.md @ 57f2ec88
+# NOTE: the team overview table names this member "Auren Vorath"; the character section
+# header names "Caelum Vorath". This record follows the character section and is flagged
+# in README.md as a canon inconsistency for the canon owner to resolve.
+id: caelum-vorath
+name: Caelum Vorath
+origin_class: Celestial
+canon_status: derived
+approval: pending-canon-owner
+
+fixed:
+  silhouette: >-
+    Understatement, because the awe is the problem. He stands slightly apart from the team,
+    facing outward, hands still. Small objects drift toward him slowly when emotion rises.
+
+  palette:
+    - hex: "#6b4a33"
+      canon_phrase: "warm medium-brown with an internal radiance"
+      used_for: skin
+    - hex: "#12100e"
+      canon_phrase: "black with natural silver-white threads"
+      used_for: hair
+    - hex: "#8a6a45"
+      canon_phrase: "warm brown with a flicker of gold"
+      used_for: eyes at rest
+    - hex: "#f2e6c8"
+      canon_phrase: "solid white-gold at full Luminary Convergence"
+      used_for: eyes at full convergence only
+    - hex: "#b8a894"
+      canon_phrase: "warm neutrals - things chosen to not be interesting"
+      used_for: wardrobe
+    derived: true
+
+  face:
+    eyes: "Warm brown with a gold flicker under strong emotion. Solid white-gold only at full Luminary Convergence."
+    hair: "Black with natural silver-white threads throughout. Mid-length, loose, perpetually considered."
+    skin: "Warm medium-brown with an internal radiance visible in dim light. He can be seen in complete darkness."
+
+  wardrobe: "Simple good-quality civilian clothes in warm neutrals, chosen to not be interesting."
+
+  mark: >-
+    The internal radiance: not a glow, a depth of light that does not switch off. Plus a Sol
+    Quartz ring on the left hand. The radiance is the tie-breaker; it is visible in the dark.
+
+variable:
+  - pose
+  - setting
+  - emotional state, which governs object drift and eye flicker
+  - lighting
+
+forbidden:
+  - a halo, aura ring or visible light source behind the head
+  - full white-gold eyes outside Luminary Convergence
+  - silver hair without black threads, or black hair without silver
+  - ornate or expensive-looking clothing
+  - a heroic or dominant stance
+  - glowing skin at normal intensity
+
+reference_images: []
+notes: >-
+  The failure mode is making him a god. Canon is careful: the light is internal and quiet, the
+  clothes are deliberately uninteresting, and the awe is something the composition works
+  around rather than shows off.
