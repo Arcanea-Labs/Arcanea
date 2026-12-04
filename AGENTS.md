@@ -6,3 +6,14 @@
 - Local Supabase startup with current CLI versions rejects the committed `supabase/config.toml` value `realtime.ip_version = "ipv4"`; use real remote Supabase env values, or fix/test that config casing before relying on `supabase start`.
 - The root `pnpm test:quick` command expects built package artifacts for several workspace packages. If it reports missing `dist` files, build `@arcanea/core`, `@arcanea/extension-core`, `@arcanea/mcp-server`, and `@arcanea/auth` before rerunning it.
 - MCP memory tests use the agent home directory and expect `~/.arcanea` to exist; create that directory in the current VM session before running those tests if it is absent.
+
+## Skill spine
+
+Four owned skills are canonical. Read on demand, never inlined.
+
+- `ambition` - sizes the work before any work starts.
+- `spec-spine` - the only spec entry point; acceptance criteria a stranger can check.
+- `outside-judge` - the only authority on done; rung 1 (reading the diff) is not evidence.
+- `agent-loop` - PLAN -> BUILD -> VERIFY -> RECORD with a state file at `.loop/<slug>.md`.
+
+Ambition raises the standard, not the permissions. Money, credentials, publish, merge and delete stay with Frank.
